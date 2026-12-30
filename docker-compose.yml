@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-strong-db-password}
+      POSTGRES_DB: mimo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mimo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-change-me-strong-db-password}@db:5432/mimo?schema=public
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD}
+      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?Defina ADMIN_SESSION_SECRET}
+      FORCE_SECURE_COOKIES: ${FORCE_SECURE_COOKIES:-true}
+      NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-244956608576}
+      NEXT_PUBLIC_MULTICAIXA_EXPRESS: ${NEXT_PUBLIC_MULTICAIXA_EXPRESS:-956608576}
+      NEXT_PUBLIC_STORE_IBAN: ${NEXT_PUBLIC_STORE_IBAN:-}
+      NEXT_PUBLIC_PICKUP_ADDRESS: ${NEXT_PUBLIC_PICKUP_ADDRESS:-Atelier Mimo Gourmet — Luanda}
+    volumes:
+      - mimo_uploads:/app/uploads
+
+volumes:
+  postgres_data:
+  mimo_uploads:

@@ -32,6 +32,15 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local sqlite db
+prisma/*.db
+prisma/*.db-journal
+prisma/sqlite-backup.json
+
+# uploaded product images
+uploads/
 
 # vercel
 .vercel

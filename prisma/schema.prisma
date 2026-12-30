@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String    @id
+  name      String
+  slug      String    @unique
+  icon      String    @default("Sparkles")
+  sortOrder Int       @default(0) @map("sort_order")
+  products  Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id                  String               @id @default(cuid())
+  name                String
+  slug                String               @unique
+  categoryId          String               @map("category_id")
+  category            Category             @relation(fields: [categoryId], references: [id])
+  description         String
+  ingredients         String?
+  price               Int
+  initialDeposit      Int?                 @map("initial_deposit")
+  currency            String               @default("Kz")
+  image               String
+  badge               String?
+  isReadyDelivery     Boolean              @default(true) @map("is_ready_delivery")
+  leadTimeHours       Int?                 @map("lead_time_hours")
+  portion             String
+  rating              Float                @default(5.0)
+  reviewsCount        Int                  @default(0) @map("reviews_count")
+  isActive            Boolean              @default(true) @map("is_active")
+  stockQuantity       Int?                 @map("stock_quantity")
+  createdAt           DateTime             @default(now()) @map("created_at")
+  updatedAt           DateTime             @updatedAt @map("updated_at")
+  customizationGroups CustomizationGroup[]
+  orderItems          OrderItem[]
+  reviews             Review[]
+
+  @@map("products")
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String   @map("product_id")
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  authorName String   @map("author_name")
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([productId])
+  @@map("reviews")
+}
+
+model CustomizationGroup {
+  id            String                @id @default(cuid())
+  productId     String                @map("product_id")
+  product       Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title         String
+  required      Boolean               @default(false)
+  maxSelections Int?                  @map("max_selections")
+  sortOrder     Int                   @default(0) @map("sort_order")
+  options       CustomizationOption[]
+
+  @@map("customization_groups")
+}
+
+model CustomizationOption {
+  id         String             @id @default(cuid())
+  groupId    String             @map("group_id")
+  group      CustomizationGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  name       String
+  priceDelta Int                @default(0) @map("price_delta")
+  sortOrder  Int                @default(0) @map("sort_order")
+
+  @@map("customization_options")
+}
+
+model DeliveryZone {
+  id               String  @id
+  name             String  @unique
+  fee              Int
+  estimatedMinutes Int     @default(45) @map("estimated_minutes")
+  isActive         Boolean @default(true) @map("is_active")
+
+  @@map("delivery_zones")
+}
+
+model Order {
+  id                   String               @id @default(cuid())
+  code                 String               @unique
+  status               String               @default("aguardando_pagamento_inicial")
+  paymentStatus        String               @default("pendente") @map("payment_status")
+  paidAmount           Int                  @default(0) @map("paid_amount")
+  initialDeposit       Int                  @default(0) @map("initial_deposit")
+  customerName         String               @map("customer_name")
+  customerPhone        String               @map("customer_phone")
+  customerEmail        String?              @map("customer_email")
+  orderType            String               @map("order_type")
+  deliveryAddress      String?              @map("delivery_address")
+  deliveryNeighborhood String?              @map("delivery_neighborhood")
+  deliveryNotes        String?              @map("delivery_notes")
+  scheduleType         String               @map("schedule_type")
+  scheduledDate        String?              @map("scheduled_date")
+  scheduledTime        String?              @map("scheduled_time")
+  paymentMethod        String               @map("payment_method")
+  notes                String?
+  subtotal             Int
+  deliveryFee          Int                  @default(0) @map("delivery_fee")
+  total                Int
+  currency             String               @default("Kz")
+  createdAt            DateTime             @default(now()) @map("created_at")
+  updatedAt            DateTime             @updatedAt @map("updated_at")
+  items                OrderItem[]
+  payments             OrderPayment[]
+  statusHistory        OrderStatusHistory[]
+
+  @@map("orders")
+}
+
+model OrderPayment {
+  id        String   @id @default(cuid())
+  orderId   String   @map("order_id")
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount    Int
+  method    String
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([orderId])
+  @@map("order_payments")
+}
+
+model OrderItem {
+  id                  String   @id @default(cuid())
+  orderId             String   @map("order_id")
+  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId           String?  @map("product_id")
+  product             Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName         String   @map("product_name")
+  productSlug         String   @map("product_slug")
+  productImage        String   @map("product_image")
+  productPortion      String   @map("product_portion")
+  productCategory     String   @map("product_category")
+  productCurrency     String   @default("Kz") @map("product_currency")
+  quantity            Int
+  unitPrice           Int      @map("unit_price")
+  totalPrice          Int      @map("total_price")
+  specialInstructions String?  @map("special_instructions")
+  selectedOptionsJson String   @default("[]") @map("selected_options_json")
+
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id         String   @id @default(cuid())
+  orderId    String   @map("order_id")
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  fromStatus String?  @map("from_status")
+  toStatus   String   @map("to_status")
+  note       String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("order_status_history")
+}
+
+model PromoBanner {
+  id        String    @id @default(cuid())
+  title     String
+  subtitle  String?
+  badge     String?
+  type      String    @default("combo")
+  image     String?
+  ctaLabel  String?   @map("cta_label")
+  ctaUrl    String?   @map("cta_url")
+  theme     String    @default("amber")
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  startsAt  DateTime? @map("starts_at")
+  endsAt    DateTime? @map("ends_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@map("promo_banners")
+}
