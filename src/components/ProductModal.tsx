@@ -513,10 +513,10 @@ export function ProductModal({
           {/* Add Button with calculated price */}
           <button
             onClick={handleAddToCart}
-            className="flex-1 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white font-bold py-3 px-3.5 rounded-xl shadow-md shadow-rose-950/10 flex items-center justify-between text-xs sm:text-sm transition-all active:scale-[0.98]"
+            className="flex-1 bg-[#A84A28] hover:bg-[#8C3B1E] text-[#FBF6EE] font-semibold py-3 px-4 rounded-md flex items-center justify-between text-xs sm:text-sm transition-colors"
           >
-            <span>Adicionar ao Pedido</span>
-            <span className="font-extrabold">
+            <span>Adicionar à sacola</span>
+            <span className="font-semibold tabular-nums">
               {totalPrice.toLocaleString('pt-AO')} {product.currency}
             </span>
           </button>

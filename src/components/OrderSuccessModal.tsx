@@ -195,14 +195,29 @@ export function OrderSuccessModal({ order, onClose }: OrderSuccessModalProps) {
           )}
         </div>
 
-        {/* Items summary */}
-        <div className="mt-4 max-h-28 overflow-y-auto space-y-1.5 px-1">
+        {/* Items summary with photos */}
+        <div className="mt-4 max-h-40 overflow-y-auto space-y-2 px-1">
           {order.items.map((item) => (
-            <div key={item.id} className="flex justify-between text-xs text-stone-600">
-              <span>
-                {item.quantity}x {item.product.name}
-              </span>
-              <span className="font-medium text-stone-800">
+            <div
+              key={item.id}
+              className="flex items-center gap-2.5 text-xs text-stone-700 bg-stone-50 p-2 rounded-xl border border-stone-100"
+            >
+              <img
+                src={item.product.image}
+                alt={item.product.name}
+                className="w-11 h-11 rounded-lg object-cover bg-stone-200 shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-stone-900 truncate">
+                  {item.quantity}x {item.product.name}
+                </p>
+                {item.selectedOptions.length > 0 && (
+                  <p className="text-[10px] text-amber-800 truncate">
+                    {item.selectedOptions.map((o) => o.optionName).join(' · ')}
+                  </p>
+                )}
+              </div>
+              <span className="font-bold text-stone-900 shrink-0 tabular-nums">
                 {item.totalPrice.toLocaleString('pt-AO')} Kz
               </span>
             </div>
@@ -214,27 +229,27 @@ export function OrderSuccessModal({ order, onClose }: OrderSuccessModalProps) {
           <Link
             href={`/pedido?codigo=${encodeURIComponent(order.code)}`}
             onClick={onClose}
-            className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm transition-all"
+            className="w-full bg-[#2B1B14] hover:bg-[#3E2A21] text-[#FBF6EE] font-semibold py-3 px-4 rounded-md flex items-center justify-center gap-2 text-xs sm:text-sm transition-colors"
           >
-            <PackageSearch className="w-4 h-4 text-amber-300" />
-            <span>Acompanhar Estado do Pedido</span>
+            <PackageSearch className="w-4 h-4 text-[#E8C7A8]" />
+            <span>Acompanhar estado do pedido</span>
           </Link>
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md shadow-emerald-900/10 flex items-center justify-center gap-2 text-xs sm:text-sm transition-all"
+            className="w-full bg-[#3F5A45] hover:bg-[#314736] text-[#FBF6EE] font-semibold py-3 px-4 rounded-md flex items-center justify-center gap-2 text-xs sm:text-sm transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>Enviar Pedido pelo WhatsApp da Loja</span>
+            <span>Enviar pedido no WhatsApp</span>
           </a>
 
           <button
             onClick={onClose}
-            className="w-full py-2.5 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-xl text-xs font-semibold transition-colors border border-amber-200"
+            className="w-full py-2.5 px-3 bg-[#F2E9DC] hover:bg-[#E4D7C5] text-[#2B1B14] rounded-md text-xs font-semibold transition-colors border border-[#E4D7C5]"
           >
-            Fazer Outro Pedido
+            Fazer outro pedido
           </button>
         </div>
       </div>

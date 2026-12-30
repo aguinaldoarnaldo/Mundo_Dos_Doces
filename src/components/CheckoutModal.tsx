@@ -426,7 +426,7 @@ export function CheckoutModal({ isOpen, onClose, onOrderSuccess }: CheckoutModal
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-gradient-to-r from-amber-600 via-rose-600 to-amber-700 hover:from-amber-700 hover:to-rose-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-rose-950/15 flex items-center justify-center gap-2 text-sm transition-all active:scale-[0.98] disabled:opacity-50"
+            className="w-full bg-[#A84A28] hover:bg-[#8C3B1E] text-[#FBF6EE] font-semibold py-3.5 px-4 rounded-md flex items-center justify-center gap-2 text-sm transition-colors disabled:opacity-50"
           >
             {isSubmitting ? (
               <span>A registar o pedido...</span>

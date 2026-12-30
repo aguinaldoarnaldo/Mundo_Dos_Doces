@@ -1,27 +1,8 @@
 'use client';
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import {
-  Sparkles,
-  Cake,
-  Package,
-  Utensils,
-  Cookie,
-  Coffee,
-  Zap,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { CategoryId } from '@/types';
-
-const iconMap = {
-  Sparkles,
-  Cake,
-  Package,
-  Utensils,
-  Cookie,
-  Coffee,
-};
 
 export interface CategoryItem {
   id: string;
@@ -90,7 +71,6 @@ export function CategoryFilter({
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     const el = scrollRef.current;
     if (!el || el.scrollWidth <= el.clientWidth) return;
-    // Translate vertical mouse wheel into horizontal scroll when hovering the bar
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       e.preventDefault();
       el.scrollLeft += e.deltaY;
@@ -98,40 +78,36 @@ export function CategoryFilter({
   };
 
   const allCategories: CategoryItem[] = [
-    { id: 'todos', name: 'Todos os Produtos', slug: 'todos', icon: 'Sparkles' },
+    { id: 'todos', name: 'Tudo', slug: 'todos', icon: 'Sparkles' },
     ...categories,
   ];
 
   return (
-    <div className="py-2 sm:py-4 border-b border-stone-200/80 mb-4 sm:mb-6">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 min-w-0">
-        {/* Scrollable Category Container (min-w-0 is crucial so flex child can scroll) */}
+    <div id="cardapio" className="pt-6 sm:pt-8 border-b border-[#E4D7C5] mb-6 sm:mb-8 scroll-mt-20">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 min-w-0">
+        {/* Scrollable Underline Tabs */}
         <div className="relative flex-1 min-w-0 flex items-center">
-          {/* Left Arrow Button */}
           {canScrollLeft && (
             <button
               type="button"
               onClick={() => scrollByAmount('left')}
               aria-label="Ver categorias anteriores"
-              className="absolute left-0 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-stone-700 hover:text-amber-700 border border-stone-200 shadow-md flex items-center justify-center transition-all active:scale-95"
+              className="absolute left-0 z-10 w-7 h-7 rounded-full bg-[#FBF6EE] hover:bg-[#F2E9DC] text-[#2B1B14] border border-[#E4D7C5] flex items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
           )}
 
-          {/* Left Fade Gradient */}
           {canScrollLeft && (
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-amber-50/95 via-amber-50/60 to-transparent z-[5]" />
+            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-[#FBF6EE] to-transparent z-[5]" />
           )}
 
-          {/* Scrollable Pills List */}
           <div
             ref={scrollRef}
             onWheel={handleWheel}
-            className="w-full flex items-center gap-2 overflow-x-auto scroll-smooth py-1 px-1 scrollbar-none touch-pan-x"
+            className="w-full flex items-center gap-5 sm:gap-7 overflow-x-auto scroll-smooth scrollbar-none touch-pan-x px-0.5"
           >
             {allCategories.map((cat) => {
-              const Icon = iconMap[cat.icon as keyof typeof iconMap] || Sparkles;
               const isSelected = selectedCategory === cat.id;
 
               return (
@@ -139,26 +115,15 @@ export function CategoryFilter({
                   key={cat.id}
                   type="button"
                   onClick={() => onSelectCategory(cat.id as CategoryId)}
-                  className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
+                  className={`pb-3 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                     isSelected
-                      ? 'bg-amber-600 text-white shadow-md shadow-amber-600/25 ring-2 ring-amber-600/20'
-                      : 'bg-white text-stone-700 hover:text-stone-900 hover:bg-amber-50/60 border border-stone-200'
+                      ? 'border-[#A84A28] text-[#2B1B14] font-semibold'
+                      : 'border-transparent text-[#6B584C] hover:text-[#2B1B14]'
                   }`}
                 >
-                  <Icon
-                    className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
-                      isSelected ? 'text-amber-100' : 'text-amber-600'
-                    }`}
-                  />
                   <span>{cat.name}</span>
                   {typeof cat.productCount === 'number' && (
-                    <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                        isSelected
-                          ? 'bg-white/25 text-white'
-                          : 'bg-stone-100 text-stone-500'
-                      }`}
-                    >
+                    <span className="ml-1.5 text-xs text-[#9A897D] tabular-nums">
                       {cat.productCount}
                     </span>
                   )}
@@ -167,43 +132,34 @@ export function CategoryFilter({
             })}
           </div>
 
-          {/* Right Fade Gradient */}
           {canScrollRight && (
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-amber-50/95 via-amber-50/60 to-transparent z-[5]" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#FBF6EE] to-transparent z-[5]" />
           )}
 
-          {/* Right Arrow Button */}
           {canScrollRight && (
             <button
               type="button"
               onClick={() => scrollByAmount('right')}
               aria-label="Ver mais categorias"
-              className="absolute right-0 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-white text-stone-700 hover:text-amber-700 border border-stone-200 shadow-md flex items-center justify-center transition-all active:scale-95"
+              className="absolute right-0 z-10 w-7 h-7 rounded-full bg-[#FBF6EE] hover:bg-[#F2E9DC] text-[#2B1B14] border border-[#E4D7C5] flex items-center justify-center transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        {/* Filter Pill for Ready-to-Deliver items */}
-        <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={onToggleReadyOnly}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap transition-all active:scale-95 ${
-              readyOnly
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-400 ring-2 ring-emerald-500/20'
-                : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
-            }`}
-          >
-            <Zap
-              className={`w-3.5 h-3.5 ${
-                readyOnly ? 'text-emerald-600 fill-emerald-600' : 'text-stone-400'
-              }`}
-            />
-            <span>Apenas Pronta Entrega</span>
-          </button>
-        </div>
+        {/* Ready delivery simple toggle */}
+        <button
+          type="button"
+          onClick={onToggleReadyOnly}
+          className={`shrink-0 self-start sm:self-auto mb-2.5 sm:mb-3 text-xs font-semibold px-3 py-1.5 rounded-md border transition-colors whitespace-nowrap ${
+            readyOnly
+              ? 'bg-[#3F5A45] text-[#FBF6EE] border-[#3F5A45]'
+              : 'bg-transparent text-[#6B584C] border-[#D7C7B3] hover:border-[#3F5A45] hover:text-[#3F5A45]'
+          }`}
+        >
+          {readyOnly ? 'Só pronta entrega ✓' : 'Só pronta entrega'}
+        </button>
       </div>
     </div>
   );

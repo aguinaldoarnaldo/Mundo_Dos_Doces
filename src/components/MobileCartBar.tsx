@@ -10,32 +10,28 @@ export function MobileCartBar() {
   if (totalItems === 0 || isCartOpen) return null;
 
   return (
-    <div className="fixed bottom-4 left-3.5 right-3.5 z-30 sm:hidden animate-in slide-in-from-bottom-4 duration-200">
+    <div className="fixed bottom-4 left-4 right-4 z-30 sm:hidden">
       <button
         onClick={openCart}
-        className="w-full bg-stone-900/95 backdrop-blur-md text-white p-3.5 rounded-2xl shadow-xl shadow-stone-900/30 flex items-center justify-between border border-white/10 active:scale-[0.98] transition-all"
+        className="w-full bg-[#2B1B14] text-[#FBF6EE] px-4 py-3 rounded-lg shadow-lg flex items-center justify-between border border-[#3E2A21]"
       >
         <div className="flex items-center gap-3">
-          <div className="relative bg-gradient-to-tr from-amber-500 to-rose-500 p-2 rounded-xl text-white shadow-xs">
-            <ShoppingBag className="w-5 h-5" />
-            <span className="absolute -top-1 -right-1 bg-white text-rose-600 font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
-              {totalItems}
-            </span>
-          </div>
+          <ShoppingBag className="w-5 h-5 text-[#E8C7A8]" />
           <div className="text-left">
-            <p className="text-[11px] text-stone-300 font-medium">Ver Sacola</p>
-            <p className="text-sm font-extrabold text-white">
-              {subtotal.toLocaleString('pt-AO')} <span className="text-xs text-amber-300">Kz</span>
+            <p className="text-[11px] text-[#D7C7B3] leading-tight">
+              {totalItems} {totalItems === 1 ? 'item na sacola' : 'itens na sacola'}
+            </p>
+            <p className="text-sm font-semibold tabular-nums leading-tight">
+              {subtotal.toLocaleString('pt-AO')} Kz
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-200">
-          <span>Avançar</span>
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FBF6EE]">
+          <span>Ver sacola</span>
           <ArrowRight className="w-4 h-4" />
-        </div>
+        </span>
       </button>
     </div>
   );
 }
-

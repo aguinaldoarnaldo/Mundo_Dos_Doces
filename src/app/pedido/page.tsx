@@ -155,26 +155,21 @@ function TrackOrderContent() {
     : PAYMENT_STATUS_META.pendente;
 
   return (
-    <div className="min-h-screen bg-amber-50/20 text-stone-900 flex flex-col">
+    <div className="min-h-screen bg-[#FBF6EE] text-[#2B1B14] flex flex-col">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-xs">
+      <header className="sticky top-0 z-30 bg-[#FBF6EE]/95 backdrop-blur-xs border-b border-[#E4D7C5]">
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-stone-700 hover:text-amber-700 transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#2B1B14] hover:text-[#A84A28] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Voltar ao Cardápio</span>
+            <span>Voltar ao cardápio</span>
           </Link>
 
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-400 flex items-center justify-center text-white font-display font-black text-xs">
-              MD
-            </div>
-            <span className="font-display font-extrabold text-stone-900 hidden sm:inline">
-              Mundo dos Doces E&amp;A
-            </span>
-          </div>
+          <span className="font-display font-semibold text-base sm:text-lg text-[#2B1B14]">
+            Mundo dos Doces <span className="text-[#A84A28]">E&amp;A</span>
+          </span>
         </div>
       </header>
 
@@ -209,7 +204,7 @@ function TrackOrderContent() {
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white font-bold text-sm shadow-md transition-all active:scale-95 disabled:opacity-50"
+              className="px-6 py-3 rounded-md bg-[#A84A28] hover:bg-[#8C3B1E] text-[#FBF6EE] font-semibold text-sm transition-colors disabled:opacity-50"
             >
               {loading ? 'A procurar...' : 'Consultar'}
             </button>
@@ -448,24 +443,34 @@ function TrackOrderContent() {
                   {order.items.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-start justify-between gap-3 p-3 rounded-xl bg-stone-50/70 border border-stone-100 text-xs"
+                      className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl bg-stone-50/80 border border-stone-200/80 text-xs"
                     >
-                      <div>
-                        <p className="font-bold text-stone-900">
-                          {item.quantity}x {item.product.name}
-                        </p>
-                        {item.selectedOptions.length > 0 && (
-                          <p className="text-[11px] text-amber-800 mt-0.5">
-                            {item.selectedOptions.map((o) => o.optionName).join(' • ')}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <img
+                          src={item.product.image}
+                          alt={item.product.name}
+                          className="w-14 h-14 rounded-lg object-cover bg-stone-200 shrink-0 border border-stone-200"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-bold text-stone-900 leading-snug">
+                            <span className="inline-block bg-[#2B1B14] text-[#FBF6EE] text-[10px] font-bold px-1.5 py-0.5 rounded mr-1.5 tabular-nums">
+                              {item.quantity}x
+                            </span>
+                            {item.product.name}
                           </p>
-                        )}
-                        {item.specialInstructions && (
-                          <p className="text-[11px] text-stone-500 italic mt-0.5">
-                            &ldquo;{item.specialInstructions}&rdquo;
-                          </p>
-                        )}
+                          {item.selectedOptions.length > 0 && (
+                            <p className="text-[11px] text-[#A84A28] mt-0.5">
+                              {item.selectedOptions.map((o) => o.optionName).join(' · ')}
+                            </p>
+                          )}
+                          {item.specialInstructions && (
+                            <p className="text-[11px] text-stone-500 italic mt-0.5">
+                              &ldquo;{item.specialInstructions}&rdquo;
+                            </p>
+                          )}
+                        </div>
                       </div>
-                      <span className="font-bold text-stone-800 shrink-0">
+                      <span className="font-bold text-stone-900 shrink-0 tabular-nums">
                         {item.totalPrice.toLocaleString('pt-AO')} Kz
                       </span>
                     </div>
@@ -506,7 +511,7 @@ function TrackOrderContent() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm transition-colors"
+                className="w-full bg-[#3F5A45] hover:bg-[#314736] text-[#FBF6EE] font-semibold py-3 px-4 rounded-md flex items-center justify-center gap-2 text-xs sm:text-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>

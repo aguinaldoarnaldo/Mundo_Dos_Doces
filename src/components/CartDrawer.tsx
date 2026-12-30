@@ -181,7 +181,7 @@ export function CartDrawer({ onProceedToCheckout }: CartDrawerProps) {
                     {subtotal.toLocaleString('pt-AO')} Kz
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-emerald-700 font-bold text-xs">
+                <div className="flex items-center justify-between text-[#3F5A45] font-semibold text-xs">
                   <span>1.ª prestação p/ iniciar produção</span>
                   <span>{initialDepositTotal.toLocaleString('pt-AO')} Kz</span>
                 </div>
@@ -192,9 +192,9 @@ export function CartDrawer({ onProceedToCheckout }: CartDrawerProps) {
                   closeCart();
                   onProceedToCheckout();
                 }}
-                className="w-full bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-rose-950/15 flex items-center justify-center gap-2 text-sm transition-all active:scale-[0.98]"
+                className="w-full bg-[#A84A28] hover:bg-[#8C3B1E] text-[#FBF6EE] font-semibold py-3.5 px-4 rounded-md flex items-center justify-center gap-2 text-sm transition-colors"
               >
-                <span>Avançar para Finalizar</span>
+                <span>Finalizar pedido</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
